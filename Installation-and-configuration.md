@@ -1,5 +1,4 @@
 `sudo apt-get update && sudo apt-get -y upgrade` </br>
-***
 `sudo reboot now`
 ***
 `sudo raspi-config`
