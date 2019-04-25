@@ -1,13 +1,19 @@
 `sudo apt-get update && sudo apt-get -y upgrade`
-*
+***
 `sudo reboot now`
-
+***
 `sudo raspi-config`
+***
 `sudo reboot now`
-
+***
 `sudo apt-get install -y predict python-setuptools python-pip python-dev ntp cmake libusb-1.0 git sox at nginx libxft-dev ImageMagick`
-
-sudo nano /etc/modprobe.d/no-rtl.conf copy: blacklist dvb_usb_rtl28xxu blacklist rtl2832 blacklist rtl2830 sudo cat /etc/modprobe.d/no-rtl.conf
+***
+`sudo nano /etc/modprobe.d/no-rtl.conf `
+copy: 
+`blacklist dvb_usb_rtl28xxu`
+`blacklist rtl2832`
+`blacklist rtl2830`
+`sudo cat /etc/modprobe.d/no-rtl.conf`
 
 cd /tmp/ git clone https://github.com/osmocom/rtl-sdr cd rtl-sdr/ mkdir build cd build cmake ../ -DINSTALL_UDEV_RULES=ON -DDETACH_KERNEL_DRIVER=ON make sudo make install sudo ldconfig cd /tmp/ sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/ sudo reboot now
 
