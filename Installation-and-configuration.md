@@ -1,7 +1,8 @@
 `sudo apt-get update && sudo apt-get -y upgrade`
-sudo reboot now
+`sudo reboot now`
 
-sudo raspi-config reboot now
+`sudo raspi-config`
+`sudo reboot now`
 
 sudo apt-get install -y predict python-setuptools python-pip python-dev ntp cmake libusb-1.0 git sox at nginx libxft-dev ImageMagick
 
