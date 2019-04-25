@@ -19,17 +19,17 @@ copy:
 `sudo cat /etc/modprobe.d/no-rtl.conf`
 ***
 
-`> cd /tmp/ git clone https://github.com/osmocom/rtl-sdr`
-`> cd rtl-sdr/`
-`> mkdir build`
-`> cd build`
-`> cmake ../ -DINSTALL_UDEV_RULES=ON -DDETACH_KERNEL_DRIVER=ON`
-`> make`
-`> sudo make install`
-`> sudo ldconfig`
-`> cd /tmp/`
-`> sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/`
-`> sudo reboot now`
+`cd /tmp/ git clone https://github.com/osmocom/rtl-sdr`
+`cd rtl-sdr/`
+`mkdir build`
+`cd build`
+`cmake ../ -DINSTALL_UDEV_RULES=ON -DDETACH_KERNEL_DRIVER=ON`
+`make`
+`sudo make install`
+`sudo ldconfig`
+`cd /tmp/`
+`sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/`
+`sudo reboot now`
 
 Test rtl: rtl_test -p1
 
