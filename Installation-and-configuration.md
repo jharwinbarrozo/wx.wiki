@@ -97,3 +97,25 @@ How to install pip and pyephem
 To check if pip is installed: `pip --version`  
   
 run `/home/pi/predict/sun-elev-calculation.py` to check if it’s running  
+
+How to make nginx run properly:  
+`sudo nano /etc/nginx/sites-available/default`  
+  
+         server {
+                  listen 80 default_server;
+                  listen [::]:80 default_server;
+
+                  root /var/www/html;
+                  index index.html index.htm;
+
+                  server_name localhost;
+
+                  location / {
+                     autoindex on;
+                     autoindex_localtime on;
+                     # First attempt to serve request as file, then
+                     # as directory, then fall back to displaying a 404.
+                     #try_files $uri $uri/ =404; # <-- This will not allow directory, meaning if someone try to access = 404
+                  }
+
+
