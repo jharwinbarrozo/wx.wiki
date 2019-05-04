@@ -61,18 +61,21 @@ Registration Key: CGHZ-PP9G-EAJZ-AWKK-NDNX
 xwxtoimg  
   
 `cd ~ git clone https://github.com/jharwinbarrozo/wx`  
-`mkdir predict`
-`cd ~/wx cp receive-n-process.sh /home/pi/predict`  
+`mkdir predict`  
+`cd ~/wx`  
+`cp receive-n-process.sh /home/pi/predict`  
 `cp findschedule.sh /home/pi/predict`  
 `cp predict-schedule_sat.sh /home/pi/predict`  
 `cp sun-elev-calculation.py /home/pi/predict`  
+`cp clean.sh /home/pi/predict`  
+`cp post.py /home/pi/predict`  
    
 `cd ~/predict`  
 `chmod +x receive-n-process.sh`  
 `chmod +x findschedule.sh`  
-chmod +x predict-schedule_sat.sh`  
+`chmod +x predict-schedule_sat.sh`  
 `chmod +x sun-elev-calculation.py`  
-`chmod + post.py`  
+`chmod +x post.py`  
    
 `cd ~/wx`  
 `mv .noaa.conf ~/.noaa.conf`  
@@ -82,7 +85,8 @@ chmod +x predict-schedule_sat.sh`
 NOAA_HOME=/home/pi  
 NOAA_OUTPUT=/home/pi/output  
 NOAA_AUDIO=/home/pi/output/wav  
-SAT_MIN_ELEV=19 SUN_MIN_ELEV=15  
+SAT_MIN_ELEV=19  
+SUN_MIN_ELEV=15  
   
 Location of python, to check if what version is installed - /usr/local/lib/  
   
@@ -101,21 +105,32 @@ run `/home/pi/predict/sun-elev-calculation.py` to check if it’s running
 How to make nginx run properly:  
 `sudo nano /etc/nginx/sites-available/default`  
   
-         server {
-                  listen 80 default_server;
-                  listen [::]:80 default_server;
+        server {
+                listen 80 default_server;
+                listen [::]:80 default_server;
 
-                  root /var/www/html;
-                  index index.html index.htm;
+                # SSL configuration
+                listen 443 ssl default_server;
+                listen [::]:443 ssl default_server;
 
-                  server_name localhost;
+                root /var/www/html;
 
-                  location / {
-                     autoindex on;
-                     autoindex_localtime on;
-                     # First attempt to serve request as file, then
-                     # as directory, then fall back to displaying a 404.
-                     #try_files $uri $uri/ =404; # <-- This will not allow directory, meaning if someone try to access = 404
-                  }
+                # Add index.php to the list if you are using PHP
+                index index.html index.htm index.nginx-debian.html;
 
+                server_name localhost;
+
+                # https://www.digitalocean.com/community/tutorials/how-to-create-an-ssl-certificate-on-nginx-for-ubuntu-14-04
+                ssl_certificate /etc/nginx/ssl/nginx.crt;
+                ssl_certificate_key /etc/nginx/ssl/nginx.key;
+
+                location / {
+                        autoindex on;
+                        autoindex_localtime on;
+                        # First attempt to serve request as file, then
+                        # as directory, then fall back to displaying a 404.
+                        #try_files $uri $uri/ =404; # <-- This will not allow directory, meaning if someone try to access = 404
+                }
+
+`sudo service nginx restart`
 
