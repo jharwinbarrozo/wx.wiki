@@ -29,7 +29,7 @@ Install rtl-sdr (make sure you have apt-get install cmake and libusb1.0):
 `sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/`  
 `sudo reboot now`  
   
-Test rtl:  
+Plug in sdr-donggle hardware and test rtl:  
 `rtl_test -p1`  
   
 Install wxtoimg:   
