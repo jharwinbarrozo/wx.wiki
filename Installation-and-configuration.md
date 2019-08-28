@@ -15,7 +15,7 @@ copy:
   
 `sudo cat /etc/modprobe.d/no-rtl.conf`
   
-Install rtl-sdr:  
+Install rtl-sdr (make sure you have apt-get install cmake and libusb1.0):  
 `cd /tmp/`  
 `git clone https://github.com/osmocom/rtl-sdr`  
 `cd rtl-sdr/`  
